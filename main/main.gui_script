@@ -1,0 +1,38 @@
+local function make_text(text, x, y, size, color)
+    local node = gui.new_text_node(vmath.vector3(x, y, 0), text)
+    gui.set_font(node, "default")
+    gui.set_color(node, color)
+    gui.set_scale(node, vmath.vector3(size / 32, size / 32, 1))
+    return node
+end
+
+function init(self)
+    local w = gui.get_width()
+    local h = gui.get_height()
+
+    local bg = gui.new_box_node(vmath.vector3(w * 0.5, h * 0.5, -1), vmath.vector3(w, h, 0))
+    gui.set_color(bg, vmath.vector4(0.035, 0.025, 0.065, 1))
+
+    local glow = gui.new_box_node(vmath.vector3(w * 0.5, h * 0.68, 0), vmath.vector3(w * 0.82, h * 0.25, 0))
+    gui.set_color(glow, vmath.vector4(0.20, 0.10, 0.32, 0.32))
+
+    make_text("WHEEL OF FATE", w * 0.5, h * 0.72, 42, vmath.vector4(0.96, 0.82, 0.52, 1))
+    make_text("ПУТЬ ГЕРОЯ НАЧИНАЕТСЯ ЗДЕСЬ", w * 0.5, h * 0.66, 17, vmath.vector4(0.78, 0.72, 0.86, 1))
+
+    self.start_button = gui.new_box_node(vmath.vector3(w * 0.5, h * 0.43, 1), vmath.vector3(w * 0.72, 88, 0))
+    gui.set_color(self.start_button, vmath.vector4(0.48, 0.27, 0.68, 1))
+    make_text("НОВАЯ ИГРА", w * 0.5, h * 0.43, 25, vmath.vector4(1, 0.96, 0.88, 1))
+
+    make_text("DEMO BUILD  •  ANDROID", w * 0.5, h * 0.08, 14, vmath.vector4(0.52, 0.47, 0.60, 1))
+    self.status = make_text("", w * 0.5, h * 0.34, 18, vmath.vector4(0.88, 0.82, 0.96, 1))
+end
+
+function on_input(self, action_id, action)
+    if action_id == hash("touch") and action.pressed then
+        if gui.pick_node(self.start_button, action.x, action.y) then
+            gui.set_text(self.status, "ПОДГОТОВКА К ПРИКЛЮЧЕНИЮ...")
+            return true
+        end
+    end
+    return false
+end

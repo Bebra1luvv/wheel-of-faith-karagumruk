@@ -11,7 +11,7 @@ height = 1280
 high_dpi = 1
 
 [input]
-game_binding = /input/game.input_binding
+game_binding = /input/game.input_bindingX
 
 [physics]
 type = 2D

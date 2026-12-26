@@ -1,0 +1,8 @@
+touch_trigger {
+  input: TOUCH
+  action: "touch"
+}
+mouse_trigger {
+  input: MOUSE_BUTTON_1
+  action: "touch"
+}

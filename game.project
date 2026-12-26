@@ -3,7 +3,7 @@ title = Wheel of Fate
 version = 0.1.0
 
 [bootstrap]
-main_collection = /main/main.collection
+main_collection = /main.collection
 
 [display]
 width = 720

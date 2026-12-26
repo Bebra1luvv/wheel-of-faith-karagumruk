@@ -35,16 +35,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          OUT="/tmp/wheel-of-fate-bundle"
+          rm -rf "$OUT"
           java -jar bob.jar \
             --platform arm64-android \
             --bundle-format apk \
             --variant debug \
-            --bundle-output build/android \
+            --bundle-output "$OUT" \
             resolve build bundle
-          APK="$(find build/android -type f -name '*.apk' -print -quit)"
+          APK="$(find "$OUT" -type f -name '*.apk' -print -quit)"
           if [ -z "$APK" ]; then
             echo "APK was not created. Bundle output:"
-            find build/android -maxdepth 5 -type f -print || true
+            find "$OUT" -maxdepth 5 -type f -print || true
             exit 1
           fi
           mkdir -p artifacts
